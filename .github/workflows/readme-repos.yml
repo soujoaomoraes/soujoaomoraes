@@ -29,7 +29,7 @@ jobs:
           # Busca repositórios via API do GitHub
           REPOS=$(curl -s -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             "https://api.github.com/users/soujoaomoraes/repos?sort=updated&per_page=10" | \
-            jq -r '.[] | select(.fork == false) | "| 🔹 [\(.name)](\(.html_url)) | \(.description // "Sem descrição") | `\(if .language == "HTML" then "JavaScript" else (.language // "N/A") end)` |"' | \
+            jq -r '.[] | select(.fork == false or .name == "Cartridge") | "| 🔹 [\(.name)](\(.html_url)) | \(.description // "Sem descrição") | `\(if .language == "HTML" then "JavaScript" else (.language // "N/A") end)` |"' | \
             head -4)
 
           # Cria o novo conteúdo do README
